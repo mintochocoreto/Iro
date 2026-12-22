@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -6,1061 +5,203 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eee9df">
   <title>IROPOST — Japanese Editorial Studio</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --paper: #eee9df;
-      --ink: #302923;
-      --muted: #81786e;
-      --line: #d8d0c4;
-      --accent: #823c3b;
-      --panel: #f8f5ef;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-    }
-
-    button, input, select, textarea { font: inherit; }
-
-    .topbar {
-      min-height: 68px;
-      padding: 16px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      gap: 16px;
-    }
-
-    .brand {
-      font-family: "Playfair Display", serif;
-      font-size: 25px;
-      letter-spacing: 3px;
-      font-weight: 600;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .top-note {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-align: right;
-    }
-
-    .hero {
-      padding: 36px 5% 24px;
-      max-width: 1400px;
-      margin: auto;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 3px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(30px, 5vw, 49px);
-      font-weight: 500;
-      margin: 0 0 10px;
-      letter-spacing: -1px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 570px;
-      font-size: 13px;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
-      gap: 34px;
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 10px 5% 65px;
-      align-items: start;
-    }
-
-    .controls {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 22px;
-      border-radius: 3px;
-    }
-
-    .section-title {
-      font-size: 10px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      margin: 0 0 17px;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-
-    .control-group {
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    input[type="text"], textarea, select {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: #fffdf9;
-      padding: 11px 12px;
-      color: var(--ink);
-      border-radius: 2px;
-      outline: none;
-      font-size: 12px;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-    }
-
-    textarea {
-      min-height: 65px;
-      resize: vertical;
-    }
-
-    input[type="file"] {
-      width: 100%;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    input[type="color"] {
-      width: 100%;
-      height: 38px;
-      border: 1px solid var(--line);
-      background: #fffdf9;
-      padding: 3px;
-      cursor: pointer;
-    }
-
-    .two-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .upload-box {
-      border: 1px dashed #b9aa9a;
-      padding: 18px 12px;
-      text-align: center;
-      background: #f2eee7;
-    }
-
-    .upload-box p {
-      font-size: 11px;
-      color: var(--muted);
-      margin: 8px 0 0;
-    }
-
-    .button {
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: white;
-      padding: 12px 15px;
-      cursor: pointer;
-      font-size: 11px;
-      letter-spacing: 1px;
-      transition: .2s;
-      width: 100%;
-    }
-
-    .button:hover {
-      background: #642d2d;
-    }
-
-    .button.secondary {
-      background: transparent;
-      color: var(--accent);
-    }
-
-    .button.secondary:hover {
-      background: #eee5dc;
-    }
-
-    .button-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-top: 12px;
-    }
-
-    .divider {
-      border: 0;
-      border-top: 1px solid var(--line);
-      margin: 23px 0;
-    }
-
-    .palette {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-    }
-
-    .swatch {
-      height: 42px;
-      border: 1px solid rgba(0,0,0,.08);
-      cursor: pointer;
-      position: relative;
-    }
-
-    .swatch:hover::after {
-      content: "USE";
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      color: white;
-      font-size: 9px;
-      text-shadow: 0 1px 3px #333;
-      background: rgba(0,0,0,.15);
-    }
-
-    .palette-note {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 8px;
-      line-height: 1.5;
-    }
-
-    .preview-area {
-      min-width: 0;
-    }
-
-    .preview-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 12px;
-    }
-
-    .preview-heading h2 {
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin: 0;
-    }
-
-    .preview-heading span {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .canvas-wrap {
-      width: 100%;
-      max-width: 700px;
-      margin: auto;
-      background: #ded7cc;
-      padding: 16px;
-      box-shadow: 0 15px 45px rgba(55,42,30,.08);
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: #eee9df;
-    }
-
-    .status {
-      margin-top: 13px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.6;
-      min-height: 18px;
-    }
-
-    .footer {
-      border-top: 1px solid var(--line);
-      padding: 20px 5%;
-      text-align: center;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-    @media (max-width: 850px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        gap: 25px;
-      }
-
-      .controls {
-        order: 2;
-      }
-
-      .preview-area {
-        order: 1;
-      }
-
-      .canvas-wrap {
-        max-width: 540px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .topbar { padding: 14px 5%; }
-      .brand { font-size: 21px; }
-      .top-note { font-size: 8px; }
-      .hero { padding-top: 26px; }
-      .workspace { padding-left: 4%; padding-right: 4%; }
-      .controls { padding: 17px; }
-      .canvas-wrap { padding: 8px; }
-    }
+    :root{--paper:#eee9df;--ink:#302923;--muted:#81786e;--line:#d8d0c4;--accent:#823c3b;--panel:#f8f5ef}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,input,select,textarea{font:inherit}
+    .topbar{min-height:68px;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:16px}
+    .brand{font-family:"Playfair Display",serif;font-size:25px;letter-spacing:3px;font-weight:600}.brand span{color:var(--accent)}
+    .top-note{color:var(--muted);font-size:10px;letter-spacing:2px;text-align:right;line-height:1.7}
+    .hero{padding:36px 5% 24px;max-width:1400px;margin:auto}
+    .eyebrow{font-size:10px;letter-spacing:3px;color:var(--accent);font-weight:700;margin-bottom:10px}
+    h1{font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,54px);font-weight:500;margin:0 0 10px;letter-spacing:-1px;line-height:1.12}
+    .hero p{color:var(--muted);max-width:570px;font-size:14px;line-height:1.7;margin:0}
+    .workspace{display:grid;grid-template-columns:minmax(280px,370px) minmax(0,1fr);gap:34px;max-width:1400px;margin:0 auto;padding:10px 5% 65px;align-items:start}
+    .controls{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:3px}
+    .section-title{font-size:11px;letter-spacing:2px;font-weight:700;margin:0 0 17px;color:var(--accent);text-transform:uppercase}
+    .control-group{margin-bottom:20px}
+    label{display:block;font-size:12px;font-weight:600;margin-bottom:8px}
+    input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:#fffdf9;padding:12px;color:var(--ink);border-radius:2px;outline:none;font-size:13px}
+    input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+    textarea{min-height:72px;resize:vertical}
+    input[type=file]{width:100%;font-size:12px;color:var(--muted)}
+    input[type=color]{width:100%;height:40px;border:1px solid var(--line);background:#fffdf9;padding:3px;cursor:pointer}
+    .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .upload-box{border:1px dashed #b9aa9a;padding:18px 12px;text-align:center;background:#f2eee7}
+    .upload-box p{font-size:12px;color:var(--muted);margin:8px 0 0}
+    .button{border:1px solid var(--accent);background:var(--accent);color:white;padding:13px 15px;cursor:pointer;font-size:12px;letter-spacing:1px;transition:.2s;width:100%}
+    .button:hover{background:#642d2d}.button.secondary{background:transparent;color:var(--accent)}.button.secondary:hover{background:#eee5dc}
+    .button-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+    .divider{border:0;border-top:1px solid var(--line);margin:23px 0}
+    .palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+    .swatch{height:44px;border:1px solid rgba(0,0,0,.08);cursor:pointer;position:relative}
+    .swatch:hover:after{content:"USE";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:10px;text-shadow:0 1px 3px #333;background:rgba(0,0,0,.15)}
+    .palette-note{color:var(--muted);font-size:11px;margin-top:8px;line-height:1.5}
+    .preview-area{min-width:0}.preview-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+    .preview-heading h2{font-size:11px;letter-spacing:2px;margin:0}.preview-heading span{font-size:11px;color:var(--muted)}
+    .canvas-wrap{width:100%;max-width:700px;margin:auto;background:#ded7cc;padding:16px;box-shadow:0 15px 45px rgba(55,42,30,.08)}
+    canvas{display:block;width:100%;height:auto;background:#eee9df}
+    .status{margin-top:13px;color:var(--muted);font-size:12px;line-height:1.6;min-height:18px}
+    .footer{border-top:1px solid var(--line);padding:20px 5%;text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px}
+    @media(max-width:850px){.workspace{grid-template-columns:1fr;gap:25px}.controls{order:2}.preview-area{order:1}.canvas-wrap{max-width:540px}}
+    @media(max-width:480px){.topbar{padding:14px 5%}.brand{font-size:21px}.top-note{font-size:8px}.hero{padding-top:26px}.workspace{padding-left:4%;padding-right:4%}.controls{padding:17px}.canvas-wrap{padding:8px}}
   </style>
 </head>
-
 <body>
-  <header class="topbar">
-    <div class="brand">IRO<span>POST</span></div>
-    <div class="top-note">JAPANESE EDITORIAL STUDIO<br>VOL. 01 — CREATIVE EXPERIMENT</div>
-  </header>
-
+  <header class="topbar"><div class="brand">IRO<span>POST</span></div><div class="top-note">JAPANESE EDITORIAL STUDIO<br>VOL. 01 — CREATIVE EXPERIMENT</div></header>
   <section class="hero">
     <div class="eyebrow">ONE IMAGE. INFINITE INTERPRETATIONS.</div>
     <h1>Turn your image<br>into an editorial story.</h1>
     <p>Зургаа оруул. IROPOST өнгөний онцлогийг нь шинжилж, япон editorial хэв маягийн постерын загвар санал болгоно.</p>
   </section>
-
   <main class="workspace">
     <aside class="controls">
       <div class="section-title">01 — Your image</div>
-
-      <div class="control-group upload-box">
-        <label for="imageInput">Зургаа оруулах</label>
-        <input id="imageInput" type="file" accept="image/*">
-        <p>JPG, PNG, WEBP формат</p>
-      </div>
-
+      <div class="control-group upload-box"><label for="imageInput">Зургаа оруулах</label><input id="imageInput" type="file" accept="image/*"><p>JPG, PNG, WEBP формат</p></div>
       <button class="button" id="autoButton">✦ ANALYZE & DESIGN</button>
-
       <hr class="divider">
-
       <div class="section-title">02 — Editorial content</div>
-
-      <div class="control-group">
-        <label for="titleInput">Гарчиг / Headline</label>
-        <input id="titleInput" type="text" maxlength="55" value="The Quiet Beauty">
-      </div>
-
-      <div class="control-group">
-        <label for="subtitleInput">Тайлбар / Subtitle</label>
-        <textarea id="subtitleInput" maxlength="130">A study of light, texture and everyday moments.</textarea>
-      </div>
-
-      <div class="control-group">
-        <label for="japaneseInput">Япон ханз / Japanese text</label>
-        <input id="japaneseInput" type="text" maxlength="12" value="静寂">
-      </div>
-
-      <div class="control-group">
-        <label for="layoutSelect">Editorial layout</label>
-        <select id="layoutSelect">
-          <option value="classic">Classic Editorial</option>
-          <option value="modern">Modern Japanese</option>
-          <option value="wabi">Wabi-Sabi</option>
-        </select>
-      </div>
-
-      <div class="control-group">
-        <label for="fontSelect">Typography</label>
-        <select id="fontSelect">
-          <option value="serif">Elegant Serif</option>
-          <option value="sans">Minimal Sans</option>
-          <option value="display">Editorial Display</option>
-        </select>
-      </div>
-
+      <div class="control-group"><label for="titleInput">Гарчиг / Headline</label><input id="titleInput" type="text" maxlength="55" value="The Quiet Beauty"></div>
+      <div class="control-group"><label for="subtitleInput">Тайлбар / Subtitle</label><textarea id="subtitleInput" maxlength="130">A study of light, texture and everyday moments.</textarea></div>
+      <div class="control-group"><label for="japaneseInput">Япон ханз / Japanese text</label><input id="japaneseInput" type="text" maxlength="12" value="静寂"></div>
+      <div class="control-group"><label for="layoutSelect">Editorial layout</label><select id="layoutSelect"><option value="classic">Classic Editorial</option><option value="modern">Modern Japanese</option><option value="wabi">Wabi-Sabi</option></select></div>
+      <div class="control-group"><label for="fontSelect">Typography</label><select id="fontSelect"><option value="serif">Elegant Serif</option><option value="sans">Minimal Sans</option><option value="display">Editorial Display</option></select></div>
       <hr class="divider">
-
       <div class="section-title">03 — Color direction</div>
-
-      <div class="two-cols">
-        <div class="control-group">
-          <label for="bgColor">Background</label>
-          <input type="color" id="bgColor" value="#eee9df">
-        </div>
-        <div class="control-group">
-          <label for="titleColor">Title color</label>
-          <input type="color" id="titleColor" value="#823c3b">
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label>Image color palette</label>
-        <div class="palette" id="palette">
-          <div class="swatch" style="background:#823c3b"></div>
-          <div class="swatch" style="background:#b78b70"></div>
-          <div class="swatch" style="background:#d7c5ae"></div>
-          <div class="swatch" style="background:#77786a"></div>
-          <div class="swatch" style="background:#373d39"></div>
-        </div>
-        <div class="palette-note">Өнгө дээр дарж гарчгийн өнгө болгон сонгоорой.</div>
-      </div>
-
+      <div class="two-cols"><div class="control-group"><label for="bgColor">Background</label><input type="color" id="bgColor" value="#eee9df"></div><div class="control-group"><label for="titleColor">Title color</label><input type="color" id="titleColor" value="#823c3b"></div></div>
+      <div class="control-group"><label>Image color palette</label><div class="palette" id="palette"></div><div class="palette-note">Өнгө дээр дарж гарчгийн өнгө болгон сонгоорой.</div></div>
       <hr class="divider">
-
       <div class="section-title">04 — Export</div>
-
       <button class="button" id="downloadButton">DOWNLOAD POSTER PNG ↓</button>
-
-      <div class="button-row">
-        <button class="button secondary" id="resetButton">RESET</button>
-        <button class="button secondary" id="redesignButton">REDESIGN ↻</button>
-      </div>
-
+      <div class="button-row"><button class="button secondary" id="resetButton">RESET</button><button class="button secondary" id="redesignButton">REDESIGN ↻</button></div>
       <div class="status" id="status">Зургаа оруулж эхлээрэй.</div>
     </aside>
-
     <section class="preview-area">
-      <div class="preview-heading">
-        <h2>LIVE PREVIEW</h2>
-        <span>1080 × 1350 PX</span>
-      </div>
-
-      <div class="canvas-wrap">
-        <canvas id="poster" width="1080" height="1350"></canvas>
-      </div>
+      <div class="preview-heading"><h2>LIVE PREVIEW</h2><span>1080 × 1350 PX</span></div>
+      <div class="canvas-wrap"><canvas id="poster" width="1080" height="1350"></canvas></div>
     </section>
   </main>
-
-  <footer class="footer">
-    IROPOST STUDIO · VISUAL STORIES THROUGH JAPANESE EDITORIAL DESIGN
-  </footer>
-
-  <script>
-    const canvas = document.getElementById("poster");
-    const ctx = canvas.getContext("2d");
-
-    const imageInput = document.getElementById("imageInput");
-    const titleInput = document.getElementById("titleInput");
-    const subtitleInput = document.getElementById("subtitleInput");
-    const japaneseInput = document.getElementById("japaneseInput");
-    const layoutSelect = document.getElementById("layoutSelect");
-    const fontSelect = document.getElementById("fontSelect");
-    const bgColor = document.getElementById("bgColor");
-    const titleColor = document.getElementById("titleColor");
-    const statusBox = document.getElementById("status");
-    const paletteBox = document.getElementById("palette");
-
-    let uploadedImage = null;
-    let currentPalette = [
-      "#823c3b", "#b78b70", "#d7c5ae", "#77786a", "#373d39"
-    ];
-    let imageFeatures = null;
-
-    const presets = {
-      warm: {
-        title: "The Warmth of Time",
-        subtitle: "Finding beauty in the details of everyday life.",
-        japanese: "温もり"
-      },
-      cool: {
-        title: "Into the Stillness",
-        subtitle: "A quiet exploration of color, space and light.",
-        japanese: "静寂"
-      },
-      bright: {
-        title: "A Moment of Light",
-        subtitle: "Small details, endless possibilities.",
-        japanese: "光"
-      },
-      dark: {
-        title: "Beyond the Shadows",
-        subtitle: "An intimate study of contrast and atmosphere.",
-        japanese: "影"
-      },
-      green: {
-        title: "Closer to Nature",
-        subtitle: "A visual diary of organic forms and quiet moments.",
-        japanese: "自然"
-      }
-    };
-
-    const fontFamilies = {
-      serif: '"Playfair Display", "Noto Serif JP", serif',
-      sans: '"DM Sans", "Noto Sans JP", sans-serif',
-      display: '"Playfair Display", "Noto Serif JP", serif'
-    };
-
-    function setStatus(message) {
-      statusBox.textContent = message;
-    }
-
-    function hexToRgb(hex) {
-      const value = hex.replace("#", "");
-      return {
-        r: parseInt(value.substring(0, 2), 16),
-        g: parseInt(value.substring(2, 4), 16),
-        b: parseInt(value.substring(4, 6), 16)
-      };
-    }
-
-    function rgbToHex(r, g, b) {
-      return "#" + [r, g, b]
-        .map(v => Math.max(0, Math.min(255, Math.round(v)))
-        .toString(16).padStart(2, "0"))
-        .join("");
-    }
-
-    function colorDistance(a, b) {
-      return Math.sqrt(
-        Math.pow(a.r - b.r, 2) +
-        Math.pow(a.g - b.g, 2) +
-        Math.pow(a.b - b.b, 2)
-      );
-    }
-
-    function getColors(img) {
-      const sample = document.createElement("canvas");
-      const sampleCtx = sample.getContext("2d", {
-        willReadFrequently: true
-      });
-
-      sample.width = 100;
-      sample.height = 100;
-      sampleCtx.drawImage(img, 0, 0, 100, 100);
-
-      const data = sampleCtx.getImageData(0, 0, 100, 100).data;
-      const buckets = {};
-
-      for (let i = 0; i < data.length; i += 16) {
-        const r = Math.round(data[i] / 32) * 32;
-        const g = Math.round(data[i + 1] / 32) * 32;
-        const b = Math.round(data[i + 2] / 32) * 32;
-
-        const key = `${r},${g},${b}`;
-        buckets[key] = (buckets[key] || 0) + 1;
-      }
-
-      return Object.entries(buckets)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 5)
-        .map(entry => {
-          const [r, g, b] = entry[0].split(",").map(Number);
-          return rgbToHex(r, g, b);
-        });
-    }
-
-    function analyzeImage(img) {
-      const sample = document.createElement("canvas");
-      const sampleCtx = sample.getContext("2d", {
-        willReadFrequently: true
-      });
-
-      sample.width = 80;
-      sample.height = 80;
-      sampleCtx.drawImage(img, 0, 0, 80, 80);
-
-      const data = sampleCtx.getImageData(0, 0, 80, 80).data;
-
-      let brightness = 0;
-      let saturation = 0;
-      let warmth = 0;
-      let green = 0;
-      let count = 0;
-
-      for (let i = 0; i < data.length; i += 16) {
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
-
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
-
-        brightness += (r + g + b) / 3;
-        saturation += max === 0 ? 0 : (max - min) / max;
-        warmth += r - b;
-        green += g - r;
-        count++;
-      }
-
-      return {
-        brightness: brightness / count,
-        saturation: saturation / count,
-        warmth: warmth / count,
-        green: green / count
-      };
-    }
-
-    function updatePalette() {
-      paletteBox.innerHTML = "";
-
-      currentPalette.forEach(color => {
-        const swatch = document.createElement("div");
-        swatch.className = "swatch";
-        swatch.style.background = color;
-        swatch.title = color;
-
-        swatch.addEventListener("click", () => {
-          titleColor.value = color;
-          renderPoster();
-        });
-
-        paletteBox.appendChild(swatch);
-      });
-    }
-
-    function chooseDesign() {
-      if (!imageFeatures) return;
-
-      const f = imageFeatures;
-      let mood = "warm";
-
-      if (f.green > 12) {
-        mood = "green";
-      } else if (f.brightness < 85) {
-        mood = "dark";
-      } else if (f.warmth < -18) {
-        mood = "cool";
-      } else if (f.brightness > 175) {
-        mood = "bright";
-      }
-
-      const preset = presets[mood];
-
-      titleInput.value = preset.title;
-      subtitleInput.value = preset.subtitle;
-      japaneseInput.value = preset.japanese;
-
-      if (mood === "dark") {
-        layoutSelect.value = "modern";
-        bgColor.value = "#e8e2d8";
-        titleColor.value = "#373d39";
-      } else if (mood === "green") {
-        layoutSelect.value = "wabi";
-        bgColor.value = "#e8e8dc";
-        titleColor.value = "#4c6250";
-      } else if (mood === "cool") {
-        layoutSelect.value = "modern";
-        bgColor.value = "#e8e9e8";
-        titleColor.value = "#4d5964";
-      } else if (mood === "bright") {
-        layoutSelect.value = "classic";
-        bgColor.value = "#f0ece3";
-        titleColor.value = "#9b6046";
-      } else {
-        layoutSelect.value = "wabi";
-        bgColor.value = "#eee5d8";
-        titleColor.value = "#823c3b";
-      }
-
-      setStatus("Зургийн өнгөний шинжилгээ дууслаа. Загварын санал шинэчлэгдэв.");
-      renderPoster();
-    }
-
-    function drawImageCover(img, x, y, w, h) {
-      const imageRatio = img.width / img.height;
-      const boxRatio = w / h;
-
-      let sx = 0, sy = 0, sw = img.width, sh = img.height;
-
-      if (imageRatio > boxRatio) {
-        sw = img.height * boxRatio;
-        sx = (img.width - sw) / 2;
-      } else {
-        sh = img.width / boxRatio;
-        sy = (img.height - sh) / 2;
-      }
-
-      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
-    }
-
-    function wrapText(text, x, y, maxWidth, lineHeight, maxLines = 3) {
-      const words = text.split(" ");
-      let line = "";
-      let lines = 0;
-
-      for (let i = 0; i < words.length; i++) {
-        const testLine = line + words[i] + " ";
-        const width = ctx.measureText(testLine).width;
-
-        if (width > maxWidth && line !== "") {
-          ctx.fillText(line.trim(), x, y);
-          line = words[i] + " ";
-          y += lineHeight;
-          lines++;
-
-          if (lines >= maxLines) return;
-        } else {
-          line = testLine;
-        }
-      }
-
-      if (line && lines < maxLines) {
-        ctx.fillText(line.trim(), x, y);
-      }
-    }
-
-    function drawTexture() {
-      ctx.save();
-      ctx.globalAlpha = 0.055;
-
-      for (let i = 0; i < 1700; i++) {
-        const x = Math.random() * canvas.width;
-        const y = Math.random() * canvas.height;
-        const size = Math.random() * 2 + 0.5;
-
-        ctx.fillStyle = Math.random() > 0.5 ? "#ffffff" : "#71665b";
-        ctx.fillRect(x, y, size, size);
-      }
-
-      ctx.restore();
-    }
-
-    function drawVerticalJapanese(text, x, y, color, size = 30) {
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.font = `${size}px "Noto Serif JP", serif`;
-      ctx.textAlign = "center";
-
-      let currentY = y;
-
-      for (const character of text) {
-        ctx.fillText(character, x, currentY);
-        currentY += size + 9;
-      }
-
-      ctx.restore();
-    }
-
-    function drawPalette(x, y) {
-      const swatchWidth = 42;
-      const gap = 12;
-
-      currentPalette.forEach((color, index) => {
-        ctx.fillStyle = color;
-        ctx.fillRect(x + index * (swatchWidth + gap), y, swatchWidth, 30);
-      });
-    }
-
-    function drawClassic() {
-      const bg = bgColor.value;
-      const ink = titleColor.value;
-      const font = fontFamilies[fontSelect.value];
-
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 1080, 1350);
-
-      ctx.fillStyle = ink;
-      ctx.font = '600 22px "DM Sans", sans-serif';
-      ctx.fillText("IROPOST STUDIO", 80, 75);
-
-      ctx.textAlign = "right";
-      ctx.font = '12px "DM Sans", sans-serif';
-      ctx.fillText("ISSUE NO. 001  /  JAPAN EDITION", 1000, 75);
-      ctx.textAlign = "left";
-
-      ctx.strokeStyle = ink;
-      ctx.globalAlpha = .35;
-      ctx.beginPath();
-      ctx.moveTo(80, 105);
-      ctx.lineTo(1000, 105);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-
-      ctx.fillStyle = ink;
-      ctx.font = `600 82px ${font}`;
-      wrapText(titleInput.value || "Untitled", 80, 205, 850, 94, 2);
-
-      ctx.fillStyle = "#655d54";
-      ctx.font = '23px "DM Sans", sans-serif';
-      wrapText(subtitleInput.value || "", 84, 385, 780, 34, 2);
-
-      if (uploadedImage) {
-        drawImageCover(uploadedImage, 80, 465, 920, 620);
-      } else {
-        drawPlaceholder(80, 465, 920, 620);
-      }
-
-      drawVerticalJapanese(japaneseInput.value || "色彩", 1025, 495, ink, 26);
-
-      ctx.fillStyle = ink;
-      ctx.font = '14px "DM Sans", sans-serif';
-      ctx.fillText("A VISUAL STUDY OF EVERYDAY BEAUTY", 80, 1150);
-
-      drawPalette(80, 1190);
-
-      ctx.font = '12px "DM Sans", sans-serif';
-      ctx.textAlign = "right";
-      ctx.fillText("VOL. 01  —  2026", 1000, 1280);
-      ctx.textAlign = "left";
-    }
-
-    function drawModern() {
-      const bg = bgColor.value;
-      const ink = titleColor.value;
-      const font = fontFamilies[fontSelect.value];
-
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 1080, 1350);
-
-      ctx.fillStyle = ink;
-      ctx.font = '600 19px "DM Sans", sans-serif';
-      ctx.fillText("IROPOST", 75, 75);
-
-      ctx.font = '12px "DM Sans", sans-serif';
-      ctx.textAlign = "right";
-      ctx.fillText("VISUAL JOURNAL / 001", 1000, 75);
-      ctx.textAlign = "left";
-
-      if (uploadedImage) {
-        drawImageCover(uploadedImage, 75, 145, 930, 710);
-      } else {
-        drawPlaceholder(75, 145, 930, 710);
-      }
-
-      drawVerticalJapanese(japaneseInput.value || "色彩", 1018, 175, ink, 27);
-
-      ctx.fillStyle = ink;
-      ctx.font = `600 76px ${font}`;
-      wrapText(titleInput.value || "Untitled", 75, 965, 880, 84, 2);
-
-      ctx.fillStyle = "#655d54";
-      ctx.font = '22px "DM Sans", sans-serif';
-      wrapText(subtitleInput.value || "", 78, 1130, 820, 33, 2);
-
-      ctx.strokeStyle = ink;
-      ctx.globalAlpha = .3;
-      ctx.beginPath();
-      ctx.moveTo(75, 1210);
-      ctx.lineTo(1005, 1210);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-
-      drawPalette(75, 1240);
-
-      ctx.fillStyle = ink;
-      ctx.font = '12px "DM Sans", sans-serif';
-      ctx.textAlign = "right";
-      ctx.fillText("IROPOST — JAPANESE EDITORIAL", 1000, 1305);
-      ctx.textAlign = "left";
-    }
-
-    function drawWabi() {
-      const bg = bgColor.value;
-      const ink = titleColor.value;
-      const font = fontFamilies[fontSelect.value];
-
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 1080, 1350);
-
-      ctx.strokeStyle = ink;
-      ctx.globalAlpha = .28;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(45, 45, 990, 1260);
-      ctx.globalAlpha = 1;
-
-      ctx.fillStyle = ink;
-      ctx.font = '13px "DM Sans", sans-serif';
-      ctx.fillText("IROPOST / AN ART OF NOTICING", 90, 105);
-
-      ctx.textAlign = "right";
-      ctx.fillText("01 — 26", 990, 105);
-      ctx.textAlign = "left";
-
-      ctx.fillStyle = ink;
-      ctx.font = `500 75px ${font}`;
-      wrapText(titleInput.value || "Untitled", 90, 235, 830, 88, 2);
-
-      ctx.fillStyle = "#655d54";
-      ctx.font = '21px "DM Sans", sans-serif';
-      wrapText(subtitleInput.value || "", 95, 390, 750, 32, 2);
-
-      if (uploadedImage) {
-        drawImageCover(uploadedImage, 175, 485, 730, 590);
-      } else {
-        drawPlaceholder(175, 485, 730, 590);
-      }
-
-      drawVerticalJapanese(japaneseInput.value || "自然", 950, 530, ink, 32);
-
-      ctx.fillStyle = ink;
-      ctx.font = '13px "DM Sans", sans-serif';
-      ctx.fillText("LESS, BUT MORE MEANINGFUL.", 95, 1150);
-
-      drawPalette(95, 1190);
-
-      ctx.textAlign = "right";
-      ctx.font = '12px "DM Sans", sans-serif';
-      ctx.fillText("THE QUIET COLLECTION", 990, 1280);
-      ctx.textAlign = "left";
-    }
-
-    function drawPlaceholder(x, y, w, h) {
-      ctx.fillStyle = "#ded6c9";
-      ctx.fillRect(x, y, w, h);
-
-      ctx.strokeStyle = "#a99d8d";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
-
-      ctx.fillStyle = "#756b60";
-      ctx.textAlign = "center";
-      ctx.font = '26px "DM Sans", sans-serif';
-      ctx.fillText("YOUR IMAGE GOES HERE", x + w / 2, y + h / 2);
-      ctx.font = '15px "DM Sans", sans-serif';
-      ctx.fillText("Upload a photo to begin", x + w / 2, y + h / 2 + 38);
-      ctx.textAlign = "left";
-    }
-
-    async function renderPoster() {
-      await document.fonts.ready;
-
-      const layout = layoutSelect.value;
-
-      if (layout === "modern") {
-        drawModern();
-      } else if (layout === "wabi") {
-        drawWabi();
-      } else {
-        drawClassic();
-      }
-
-      drawTexture();
-    }
-
-    imageInput.addEventListener("change", event => {
-      const file = event.target.files[0];
-
-      if (!file) return;
-
-      if (!file.type.startsWith("image/")) {
-        setStatus("Зургийн файл сонгоно уу.");
-        return;
-      }
-
-      const reader = new FileReader();
-
-      reader.onload = e => {
-        const img = new Image();
-
-        img.onload = () => {
-          uploadedImage = img;
-          currentPalette = getColors(img);
-          imageFeatures = analyzeImage(img);
-
-          updatePalette();
-          renderPoster();
-
-          setStatus("Зураг амжилттай орлоо. Одоо ANALYZE & DESIGN дээр дарж болно.");
-        };
-
-        img.onerror = () => setStatus("Зургийг нээж чадсангүй. Өөр зураг сонгоно уу.");
-
-        img.src = e.target.result;
-      };
-
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("autoButton").addEventListener("click", () => {
-      if (!uploadedImage) {
-        setStatus("Эхлээд зураг оруулна уу.");
-        return;
-      }
-
-      chooseDesign();
-    });
-
-    document.getElementById("redesignButton").addEventListener("click", () => {
-      if (!uploadedImage) {
-        setStatus("Эхлээд зураг оруулна уу.");
-        return;
-      }
-
-      const layouts = ["classic", "modern", "wabi"];
-      const current = layouts.indexOf(layoutSelect.value);
-      layoutSelect.value = layouts[(current + 1) % layouts.length];
-
-      renderPoster();
-      setStatus("Өөр editorial layout сонгогдлоо.");
-    });
-
-    document.getElementById("resetButton").addEventListener("click", () => {
-      titleInput.value = "The Quiet Beauty";
-      subtitleInput.value = "A study of light, texture and everyday moments.";
-      japaneseInput.value = "静寂";
-      layoutSelect.value = "classic";
-      fontSelect.value = "serif";
-      bgColor.value = "#eee9df";
-      titleColor.value = "#823c3b";
-
-      renderPoster();
-      setStatus("Үндсэн тохиргоо сэргээгдлээ.");
-    });
-
-    document.getElementById("downloadButton").addEventListener("click", async () => {
-      await renderPoster();
-
-      const exportCanvas = document.createElement("canvas");
-      exportCanvas.width = 2160;
-      exportCanvas.height = 2700;
-
-      const exportCtx = exportCanvas.getContext("2d");
-      exportCtx.drawImage(canvas, 0, 0, 2160, 2700);
-
-      exportCanvas.toBlob(blob => {
-        if (!blob) {
-          setStatus("PNG үүсгэхэд алдаа гарлаа.");
-          return;
-        }
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download = "iropost-editorial-poster.png";
-        link.click();
-
-        URL.revokeObjectURL(url);
-        setStatus("Таны постер PNG хэлбэрээр татагдлаа.");
-      }, "image/png");
-    });
-
-    [
-      titleInput,
-      subtitleInput,
-      japaneseInput,
-      layoutSelect,
-      fontSelect,
-      bgColor,
-      titleColor
-    ].forEach(element => {
-      element.addEventListener("input", renderPoster);
-      element.addEventListener("change", renderPoster);
-    });
-
-    updatePalette();
-    renderPoster();
-  </script>
+  <footer class="footer">IROPOST STUDIO · VISUAL STORIES THROUGH JAPANESE EDITORIAL DESIGN</footer>
+<script>
+const canvas=document.getElementById("poster"),ctx=canvas.getContext("2d");
+const imageInput=document.getElementById("imageInput"),titleInput=document.getElementById("titleInput"),subtitleInput=document.getElementById("subtitleInput"),japaneseInput=document.getElementById("japaneseInput"),layoutSelect=document.getElementById("layoutSelect"),fontSelect=document.getElementById("fontSelect"),bgColor=document.getElementById("bgColor"),titleColor=document.getElementById("titleColor"),statusBox=document.getElementById("status"),paletteBox=document.getElementById("palette");
+let uploadedImage=null,currentPalette=["#823c3b","#b78b70","#d7c5ae","#77786a","#373d39"],imageFeatures=null;
+const presets={
+ warm:{title:"The Warmth of Time",subtitle:"Finding beauty in the details of everyday life.",japanese:"温もり"},
+ cool:{title:"Into the Stillness",subtitle:"A quiet exploration of color, space and light.",japanese:"静寂"},
+ bright:{title:"A Moment of Light",subtitle:"Small details, endless possibilities.",japanese:"光"},
+ dark:{title:"Beyond the Shadows",subtitle:"An intimate study of contrast and atmosphere.",japanese:"影"},
+ green:{title:"Closer to Nature",subtitle:"A visual diary of organic forms and quiet moments.",japanese:"自然"}
+};
+const fontFamilies={serif:'"Playfair Display", "Noto Serif JP", serif',sans:'"DM Sans", "Noto Sans JP", sans-serif',display:'"Playfair Display", "Noto Serif JP", serif'};
+function setStatus(m){statusBox.textContent=m}
+function rgbToHex(r,g,b){return "#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("")}
+function getColors(img){
+ const s=document.createElement("canvas"),c=s.getContext("2d",{willReadFrequently:true});s.width=s.height=100;c.drawImage(img,0,0,100,100);const d=c.getImageData(0,0,100,100).data,b={};
+ for(let i=0;i<d.length;i+=16){const r=Math.min(255,Math.round(d[i]/32)*32),g=Math.min(255,Math.round(d[i+1]/32)*32),bl=Math.min(255,Math.round(d[i+2]/32)*32),k=`${r},${g},${bl}`;b[k]=(b[k]||0)+1}
+ return Object.entries(b).sort((a,z)=>z[1]-a[1]).slice(0,5).map(e=>{const [r,g,bl]=e[0].split(",").map(Number);return rgbToHex(r,g,bl)})
+}
+function analyzeImage(img){
+ const s=document.createElement("canvas"),c=s.getContext("2d",{willReadFrequently:true});s.width=s.height=80;c.drawImage(img,0,0,80,80);const d=c.getImageData(0,0,80,80).data;let brightness=0,saturation=0,warmth=0,green=0,count=0;
+ for(let i=0;i<d.length;i+=16){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);brightness+=(r+g+b)/3;saturation+=mx===0?0:(mx-mn)/mx;warmth+=r-b;green+=g-r;count++}
+ return{brightness:brightness/count,saturation:saturation/count,warmth:warmth/count,green:green/count}
+}
+function updatePalette(){
+ paletteBox.innerHTML="";currentPalette.forEach(color=>{const sw=document.createElement("div");sw.className="swatch";sw.style.background=color;sw.title=color;sw.addEventListener("click",()=>{titleColor.value=color;renderPoster()});paletteBox.appendChild(sw)})
+}
+function chooseDesign(){
+ if(!imageFeatures)return;const f=imageFeatures;let mood="warm";
+ if(f.green>12)mood="green";else if(f.brightness<85)mood="dark";else if(f.warmth< -18)mood="cool";else if(f.brightness>175)mood="bright";
+ const p=presets[mood];titleInput.value=p.title;subtitleInput.value=p.subtitle;japaneseInput.value=p.japanese;
+ if(mood==="dark"){layoutSelect.value="modern";bgColor.value="#e8e2d8";titleColor.value="#373d39"}
+ else if(mood==="green"){layoutSelect.value="wabi";bgColor.value="#e8e8dc";titleColor.value="#4c6250"}
+ else if(mood==="cool"){layoutSelect.value="modern";bgColor.value="#e8e9e8";titleColor.value="#4d5964"}
+ else if(mood==="bright"){layoutSelect.value="classic";bgColor.value="#f0ece3";titleColor.value="#9b6046"}
+ else{layoutSelect.value="wabi";bgColor.value="#eee5d8";titleColor.value="#823c3b"}
+ setStatus("Зургийн өнгөний шинжилгээ дууслаа. Загварын санал шинэчлэгдэв.");renderPoster()
+}
+function drawImageCover(img,x,y,w,h){
+ const ir=img.width/img.height,br=w/h;let sx=0,sy=0,sw=img.width,sh=img.height;
+ if(ir>br){sw=img.height*br;sx=(img.width-sw)/2}else{sh=img.width/br;sy=(img.height-sh)/2}
+ ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)
+}
+function wrapText(text,x,y,maxWidth,lineHeight,maxLines=3){
+ const words=text.split(/\s+/);let line="",lines=0;
+ for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight;lines++;if(lines>=maxLines)return}else line=test}
+ if(line&&lines<maxLines)ctx.fillText(line,x,y)
+}
+function drawTexture(){
+ // Тогтвортой, зөөлөн цаасан ширхэглэл: дахин render хийх бүрд анивчихгүй.
+ ctx.save();ctx.globalAlpha=.025;ctx.fillStyle="#756b60";
+ for(let y=18;y<1350;y+=37)for(let x=16;x<1080;x+=43)ctx.fillRect(x+((y*7)%13),y,1.4,1.4);
+ ctx.restore()
+}
+function drawVerticalJapanese(text,x,y,color,size=48){
+ const chars=Array.from(text);if(!chars.length)return;ctx.save();ctx.fillStyle=color;ctx.font=`500 ${size}px "Noto Serif JP", serif`;ctx.textAlign="center";ctx.textBaseline="top";
+ const gap=Math.max(7,size*.18);chars.forEach((ch,i)=>ctx.fillText(ch,x,y+i*(size+gap)));ctx.restore()
+}
+function drawPalette(x,y,w=42,h=30,gap=12){currentPalette.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(x+i*(w+gap),y,w,h)})}
+function drawPlaceholder(x,y,w,h){
+ ctx.fillStyle="#ded6c9";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#a99d8d";ctx.lineWidth=2;ctx.strokeRect(x+2,y+2,w-4,h-4);ctx.fillStyle="#756b60";ctx.textAlign="center";ctx.font='28px "DM Sans",sans-serif';ctx.fillText("YOUR IMAGE GOES HERE",x+w/2,y+h/2);ctx.font='18px "DM Sans",sans-serif';ctx.fillText("Upload a photo to begin",x+w/2,y+h/2+42);ctx.textAlign="left"
+}
+function drawClassic(){
+ const bg=bgColor.value,ink=titleColor.value,font=fontFamilies[fontSelect.value];ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ ctx.fillStyle=ink;ctx.font='600 25px "DM Sans",sans-serif';ctx.fillText("IROPOST",75,76);
+ ctx.textAlign="right";ctx.fillStyle="#655d54";ctx.font='16px "DM Sans",sans-serif';ctx.fillText("IMAGE STUDY  /  001",1000,76);ctx.textAlign="left";
+ ctx.strokeStyle="#b9ad9e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(75,105);ctx.lineTo(1000,105);ctx.stroke();
+ ctx.fillStyle=ink;ctx.font=`700 112px ${font}`;wrapText(titleInput.value||"Untitled",75,235,900,118,2);
+ ctx.fillStyle="#655d54";ctx.font='30px "DM Sans",sans-serif';wrapText(subtitleInput.value||"",80,330,850,43,2);
+ if(uploadedImage)drawImageCover(uploadedImage,80,405,920,610);else drawPlaceholder(80,405,920,610);
+ drawVerticalJapanese(japaneseInput.value||"色彩",1032,430,ink,45);
+ ctx.fillStyle=ink;ctx.font='600 21px "DM Sans",sans-serif';ctx.fillText("THE COLORS OF THIS MOMENT",80,1070);
+ drawPalette(80,1100,174,85,12);
+ ctx.fillStyle="#39332e";ctx.font='17px "DM Sans",sans-serif';currentPalette.forEach((c,i)=>ctx.fillText(c.toUpperCase(),80+i*186,1220));
+ ctx.strokeStyle="#b9ad9e";ctx.beginPath();ctx.moveTo(80,1260);ctx.lineTo(1000,1260);ctx.stroke();
+ ctx.fillStyle="#655d54";ctx.font='16px "DM Sans",sans-serif';ctx.fillText("A VISUAL JOURNAL OF EVERYDAY LIFE",80,1305);ctx.textAlign="right";ctx.fillText("IROPOST © 2026",1000,1305);ctx.textAlign="left"
+}
+function drawModern(){
+ const bg=bgColor.value,ink=titleColor.value,font=fontFamilies[fontSelect.value];ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ ctx.fillStyle=ink;ctx.font='600 23px "DM Sans",sans-serif';ctx.fillText("IROPOST",75,76);ctx.textAlign="right";ctx.fillStyle="#655d54";ctx.font='15px "DM Sans",sans-serif';ctx.fillText("VISUAL JOURNAL / 001",1000,76);ctx.textAlign="left";
+ if(uploadedImage)drawImageCover(uploadedImage,75,135,930,700);else drawPlaceholder(75,135,930,700);
+ drawVerticalJapanese(japaneseInput.value||"色彩",1022,170,ink,48);
+ ctx.fillStyle=ink;ctx.font=`600 105px ${font}`;wrapText(titleInput.value||"Untitled",75,965,900,108,2);
+ ctx.fillStyle="#655d54";ctx.font='30px "DM Sans",sans-serif';wrapText(subtitleInput.value||"",80,1090,850,42,2);
+ ctx.strokeStyle="#aaa196";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(75,1190);ctx.lineTo(1005,1190);ctx.stroke();
+ drawPalette(75,1220,48,36,17);ctx.fillStyle="#655d54";ctx.font='15px "DM Sans",sans-serif';ctx.textAlign="right";ctx.fillText("IROPOST — JAPANESE EDITORIAL",1000,1310);ctx.textAlign="left"
+}
+function drawWabi(){
+ const bg=bgColor.value,ink=titleColor.value,font=fontFamilies[fontSelect.value];ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1350);
+ ctx.strokeStyle="#aaa196";ctx.lineWidth=2;ctx.strokeRect(45,45,990,1260);
+ ctx.fillStyle=ink;ctx.font='17px "DM Sans",sans-serif';ctx.fillText("IROPOST / AN ART OF NOTICING",90,105);ctx.textAlign="right";ctx.fillStyle="#655d54";ctx.fillText("01 — 26",990,105);ctx.textAlign="left";
+ ctx.fillStyle=ink;ctx.font=`600 105px ${font}`;wrapText(titleInput.value||"Untitled",90,245,850,108,2);
+ ctx.fillStyle="#655d54";ctx.font='29px "DM Sans",sans-serif';wrapText(subtitleInput.value||"",95,385,780,42,2);
+ if(uploadedImage)drawImageCover(uploadedImage,145,475,790,610);else drawPlaceholder(145,475,790,610);
+ drawVerticalJapanese(japaneseInput.value||"自然",970,500,ink,50);
+ ctx.fillStyle=ink;ctx.font='18px "DM Sans",sans-serif';ctx.fillText("LESS, BUT MORE MEANINGFUL.",95,1150);drawPalette(95,1190,48,36,17);
+ ctx.textAlign="right";ctx.fillStyle="#655d54";ctx.font='15px "DM Sans",sans-serif';ctx.fillText("THE QUIET COLLECTION",990,1280);ctx.textAlign="left"
+}
+async function renderPoster(){
+ await document.fonts.ready;const layout=layoutSelect.value;
+ if(layout==="modern")drawModern();else if(layout==="wabi")drawWabi();else drawClassic();
+ drawTexture()
+}
+imageInput.addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){setStatus("Зургийн файл сонгоно уу.");return}
+ const reader=new FileReader();reader.onload=ev=>{const img=new Image();img.onload=()=>{uploadedImage=img;currentPalette=getColors(img);imageFeatures=analyzeImage(img);updatePalette();renderPoster();setStatus("Зураг амжилттай орлоо. ANALYZE & DESIGN дээр дарна уу.")};img.onerror=()=>setStatus("Зургийг нээж чадсангүй. Өөр зураг сонгоно уу.");img.src=ev.target.result};reader.readAsDataURL(file)
+});
+document.getElementById("autoButton").addEventListener("click",()=>{if(!uploadedImage){setStatus("Эхлээд зураг оруулна уу.");return}chooseDesign()});
+document.getElementById("redesignButton").addEventListener("click",()=>{if(!uploadedImage){setStatus("Эхлээд зураг оруулна уу.");return}const a=["classic","modern","wabi"],i=a.indexOf(layoutSelect.value);layoutSelect.value=a[(i+1)%a.length];renderPoster();setStatus("Өөр editorial layout сонгогдлоо.")});
+document.getElementById("resetButton").addEventListener("click",()=>{titleInput.value="The Quiet Beauty";subtitleInput.value="A study of light, texture and everyday moments.";japaneseInput.value="静寂";layoutSelect.value="classic";fontSelect.value="serif";bgColor.value="#eee9df";titleColor.value="#823c3b";renderPoster();setStatus("Үндсэн тохиргоо сэргээгдлээ.")});
+document.getElementById("downloadButton").addEventListener("click",async()=>{
+ await renderPoster();const out=document.createElement("canvas");out.width=2160;out.height=2700;out.getContext("2d").drawImage(canvas,0,0,2160,2700);
+ out.toBlob(blob=>{if(!blob){setStatus("PNG үүсгэхэд алдаа гарлаа.");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="iropost-editorial-poster.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus("Постер PNG хэлбэрээр татагдлаа.")},"image/png")
+});
+[titleInput,subtitleInput,japaneseInput,layoutSelect,fontSelect,bgColor,titleColor].forEach(el=>{el.addEventListener("input",renderPoster);el.addEventListener("change",renderPoster)});
+updatePalette();renderPoster();
+</script>
 </body>
 </html>
