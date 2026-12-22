@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -9,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -390,9 +389,11 @@ canvas {
   <div class="control-group">
     <label for="fontSelect">Typography</label>
     <select id="fontSelect">
-      <option value="serif">Elegant Serif</option>
-      <option value="sans">Minimal Sans</option>
-      <option value="display">Editorial Display</option>
+      <option value="serif">Elegant Serif (Playfair)</option>
+      <option value="sans">Minimal Sans (DM Sans)</option>
+      <option value="display">Editorial Display (Cormorant)</option>
+      <option value="baskerville">Classic Book Serif (Baskerville)</option>
+      <option value="jp">Japanese Editorial (Noto JP)</option>
     </select>
   </div>
 
@@ -513,7 +514,9 @@ const presets = {
 const fontFamilies = {
   serif:'"Playfair Display", "Noto Serif JP", serif',
   sans:'"DM Sans", "Noto Sans JP", sans-serif',
-  display:'"Playfair Display", "Noto Serif JP", serif'
+  display:'"Cormorant Garamond", "Noto Serif JP", serif',
+  baskerville:'"Libre Baskerville", "Noto Serif JP", serif',
+  jp:'"Noto Sans JP", "Noto Serif JP", sans-serif'
 };
 
 function setStatus(message) {
@@ -526,8 +529,6 @@ function rgbToHex(r,g,b) {
       .toString(16).padStart(2,"0")
   ).join("");
 }
-
-// IMAGE ANALYSIS
 
 function getColors(img) {
   const sample = document.createElement("canvas");
@@ -661,8 +662,6 @@ function chooseDesign() {
   renderPoster();
 }
 
-// SHARED DRAWING FUNCTIONS
-
 function drawImageCover(img,x,y,w,h) {
   const ir=img.width/img.height;
   const br=w/h;
@@ -678,14 +677,6 @@ function drawImageCover(img,x,y,w,h) {
   }
 
   ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
-}
-
-function drawImageContain(img,x,y,w,h) {
-  const ratio=Math.min(w/img.width,h/img.height);
-  const nw=img.width*ratio;
-  const nh=img.height*ratio;
-
-  ctx.drawImage(img,x+(w-nw)/2,y+(h-nh)/2,nw,nh);
 }
 
 function wrapText(text,x,y,maxWidth,lineHeight,maxLines=3) {
@@ -744,7 +735,7 @@ function drawPlaceholder(x,y,w,h) {
   ctx.fillStyle="#ded6c9";
   ctx.fillRect(x,y,w,h);
 
-  ctx.strokeStyle="#a99d8d";
+  ctx.strokeStyle="rgba(255,255,255,0.85)";
   ctx.lineWidth=2;
   ctx.strokeRect(x+2,y+2,w-4,h-4);
 
@@ -778,8 +769,6 @@ function getFont() {
 }
 
 // 01 — CLASSIC EDITORIAL
-// Magazine cover / traditional editorial typography
-
 function drawClassic() {
   const bg=bgColor.value;
   const ink=titleColor.value;
@@ -799,34 +788,35 @@ function drawClassic() {
   ctx.fillText("IMAGE STUDY / 001",1000,76);
   ctx.textAlign="left";
 
-  ctx.strokeStyle="#b9ad9e";
+  // White thin line
+  ctx.strokeStyle="rgba(255,255,255,0.85)";
   ctx.lineWidth=2;
   ctx.beginPath();
   ctx.moveTo(75,105);
   ctx.lineTo(1000,105);
   ctx.stroke();
 
-  // Large headline
+  // Larger headline
   ctx.fillStyle=ink;
-  ctx.font=`600 112px ${font}`;
-  wrapText(titleInput.value||"Untitled",75,235,900,118,2);
+  ctx.font=`600 132px ${font}`;
+  wrapText(titleInput.value||"Untitled",75,242,915,134,2);
 
   // Subtitle
   ctx.fillStyle="#655d54";
   ctx.font='30px "DM Sans",sans-serif';
-  wrapText(subtitleInput.value||"",80,330,850,43,2);
+  wrapText(subtitleInput.value||"",80,342,850,43,2);
 
   // Main photograph
   if(uploadedImage) {
-    drawImageCover(uploadedImage,80,405,920,610);
+    drawImageCover(uploadedImage,80,412,920,602);
   } else {
-    drawPlaceholder(80,405,920,610);
+    drawPlaceholder(80,412,920,602);
   }
 
   // Japanese accent
   drawVerticalJapanese(
     japaneseInput.value||"色彩",
-    1032,430,ink,45
+    1034,432,ink,45
   );
 
   // Color story
@@ -843,7 +833,9 @@ function drawClassic() {
     ctx.fillText(color.toUpperCase(),80+i*186,1220);
   });
 
-  ctx.strokeStyle="#b9ad9e";
+  // White thin bottom line
+  ctx.strokeStyle="rgba(255,255,255,0.85)";
+  ctx.lineWidth=2;
   ctx.beginPath();
   ctx.moveTo(80,1260);
   ctx.lineTo(1000,1260);
@@ -859,10 +851,7 @@ function drawClassic() {
 }
 
 // 02 — MODERN JAPANESE
-// Asymmetric composition / bold typography / graphic elements
-
 function drawModern() {
-  const bg=bgColor.value;
   const ink=titleColor.value;
   const font=getFont();
 
@@ -879,25 +868,25 @@ function drawModern() {
   ctx.fillText("TOKYO / VISUAL ARCHIVE",1015,75);
   ctx.textAlign="left";
 
-  // Image block
+  // Slightly smaller image block so Japanese text has clear room
   if(uploadedImage) {
-    drawImageCover(uploadedImage,65,125,850,660);
+    drawImageCover(uploadedImage,65,125,775,655);
   } else {
-    drawPlaceholder(65,125,850,660);
+    drawPlaceholder(65,125,775,655);
   }
 
-  // Side graphic strip
+  // Side graphic strip with room for Japanese characters
   ctx.fillStyle=ink;
-  ctx.fillRect(935,125,80,660);
+  ctx.fillRect(865,125,150,655);
 
   ctx.save();
-  ctx.translate(977,180);
+  ctx.translate(940,185);
   ctx.fillStyle="#f5f0e7";
-  ctx.font='500 42px "Noto Serif JP",serif';
+  ctx.font='500 44px "Noto Serif JP",serif';
   ctx.textAlign="center";
 
   Array.from(japaneseInput.value||"東京").forEach((ch,i)=>{
-    ctx.fillText(ch,0,i*65);
+    ctx.fillText(ch,0,i*66);
   });
 
   ctx.restore();
@@ -905,17 +894,17 @@ function drawModern() {
   // Small index
   ctx.fillStyle="#e9e2d8";
   ctx.font='14px "DM Sans",sans-serif';
-  ctx.fillText("FIG. 001 — VISUAL STUDY",65,830);
+  ctx.fillText("FIG. 001 — VISUAL STUDY",65,825);
 
-  // Bold headline
+  // Larger bold headline
   ctx.fillStyle="#f5f0e7";
-  ctx.font=`700 100px ${font}`;
-  wrapText(titleInput.value||"Untitled",65,960,940,108,2);
+  ctx.font=`700 116px ${font}`;
+  wrapText(titleInput.value||"Untitled",65,955,950,120,2);
 
   // Subtitle
   ctx.fillStyle="#c3bcb1";
   ctx.font='26px "DM Sans",sans-serif';
-  wrapText(subtitleInput.value||"",68,1095,850,38,2);
+  wrapText(subtitleInput.value||"",68,1102,850,38,2);
 
   // Graphic divider
   ctx.fillStyle=ink;
@@ -941,8 +930,6 @@ function drawModern() {
 }
 
 // 03 — WABI-SABI
-// Organic composition / spacious layout / calm minimalism
-
 function drawWabi() {
   const bg=bgColor.value;
   const ink=titleColor.value;
@@ -969,7 +956,7 @@ function drawWabi() {
   ctx.fillStyle=ink;
   ctx.globalAlpha=.9;
   ctx.beginPath();
-  ctx.arc(870,240,68,0,Math.PI*2);
+  ctx.arc(885,235,66,0,Math.PI*2);
   ctx.fill();
   ctx.globalAlpha=1;
 
@@ -980,22 +967,22 @@ function drawWabi() {
   ctx.textBaseline="middle";
   ctx.fillText(
     Array.from(japaneseInput.value||"和")[0],
-    870,240
+    885,235
   );
   ctx.textAlign="left";
   ctx.textBaseline="alphabetic";
 
-  // Headline
+  // Larger headline
   ctx.fillStyle=ink;
-  ctx.font=`500 86px ${font}`;
-  wrapText(titleInput.value||"Untitled",90,265,700,100,2);
+  ctx.font=`500 102px ${font}`;
+  wrapText(titleInput.value||"Untitled",90,262,715,108,2);
 
   // Subtitle
   ctx.fillStyle="#756b60";
   ctx.font='25px "DM Sans",sans-serif';
-  wrapText(subtitleInput.value||"",95,410,680,38,2);
+  wrapText(subtitleInput.value||"",95,425,680,38,2);
 
-  // Photograph — smaller and intentionally offset
+  // Photograph
   if(uploadedImage) {
     drawImageCover(uploadedImage,145,505,720,560);
   } else {
@@ -1029,8 +1016,6 @@ function drawWabi() {
   ctx.textAlign="left";
 }
 
-// RENDER
-
 let renderVersion=0;
 
 async function renderPoster() {
@@ -1052,8 +1037,6 @@ async function renderPoster() {
 
   drawTexture();
 }
-
-// IMAGE UPLOAD
 
 imageInput.addEventListener("change",e=>{
   const file=e.target.files[0];
@@ -1098,8 +1081,6 @@ imageInput.addEventListener("change",e=>{
   reader.readAsDataURL(file);
 });
 
-// BUTTONS
-
 document.getElementById("autoButton").addEventListener("click",()=>{
   if(!uploadedImage) {
     setStatus("Эхлээд зураг оруулна уу.");
@@ -1141,8 +1122,6 @@ document.getElementById("resetButton").addEventListener("click",()=>{
   setStatus("Үндсэн тохиргоо сэргээгдлээ.");
 });
 
-// HIGH RESOLUTION PNG EXPORT
-
 document.getElementById("downloadButton").addEventListener("click",async()=>{
   await renderPoster();
 
@@ -1174,8 +1153,6 @@ document.getElementById("downloadButton").addEventListener("click",async()=>{
   },"image/png");
 });
 
-// LIVE UPDATE
-
 [
   titleInput,
   subtitleInput,
@@ -1189,11 +1166,8 @@ document.getElementById("downloadButton").addEventListener("click",async()=>{
   element.addEventListener("change",renderPoster);
 });
 
-// INITIALIZE
-
 updatePalette();
 renderPoster();
-
 </script>
 </body>
 </html>
