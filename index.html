@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IROPOST — Editorial Poster Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#e8dfd1;color:#29231f;
+  font-family:Arial,Helvetica,sans-serif;
+}
+header{
+  padding:22px 6%;display:flex;justify-content:space-between;
+  border-bottom:1px solid #b9aa98;font-size:12px;
+  letter-spacing:2px;font-weight:bold;
+}
+main{max-width:1100px;margin:auto;padding:35px 5%}
+.intro{margin-bottom:25px}
+h1{
+  font-family:Georgia,serif;font-size:clamp(42px,9vw,76px);
+  color:#762d35;margin:0;letter-spacing:-3px;
+}
+.intro p{font-size:13px;letter-spacing:1px;color:#77695d}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:30px}
+.panel{
+  background:#f7f0e5;padding:22px;border:1px solid #d4c6b5;
+  height:max-content;
+}
+.panel h2{font-size:13px;letter-spacing:2px;margin:0 0 18px}
+label{display:block;font-size:11px;letter-spacing:1px;margin:18px 0 7px}
+input[type="text"]{
+  width:100%;padding:12px;border:1px solid #c8b9a7;
+  background:#fffaf2;font-size:14px;color:#332923;
+}
+input[type="file"]{width:100%;font-size:12px}
+button{
+  width:100%;padding:14px;border:0;margin-top:15px;
+  background:#762d35;color:#fff;font-weight:bold;
+  letter-spacing:1px;cursor:pointer;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:11px;line-height:1.6;color:#807366}
+.preview-wrap{min-width:0}
+.preview-title{
+  font-size:11px;letter-spacing:2px;margin:0 0 12px;
+}
+canvas{
+  display:block;width:100%;height:auto;
+  background:#f2e9da;border:1px solid #d2c4b3;
+  box-shadow:0 12px 35px #65534422;
+}
+.palette{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:7px;margin-top:15px;
+}
+.swatch{min-width:0}
+.color{
+  height:35px;border:1px solid #00000018;
+}
+.hex{font-size:9px;margin-top:5px;display:block;color:#64584e}
+footer{
+  text-align:center;padding:30px 10px;font-size:10px;
+  letter-spacing:2px;color:#827568;
+}
+@media(max-width:720px){
+  .layout{grid-template-columns:1fr}
+  main{padding:25px 5%}
+  .panel{order:1}
+  .preview-wrap{order:2}
+}
+</style>
+</head>
+<body>
+<header>
+  <span>IROPOST STUDIO</span>
+  <span>ISSUE 001 / 2026</span>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>IROPOST.</h1>
+    <p>ONE IMAGE. INFINITE INTERPRETATIONS.</p>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>01 / YOUR IMAGE</h2>
+      <label for="photo">UPLOAD A PHOTO</label>
+      <input id="photo" type="file" accept="image/*">
+
+      <label for="title">POSTER TITLE</label>
+      <input id="title" type="text" maxlength="28" value="A QUIET MOMENT">
+
+      <label for="subtitle">SUBTITLE</label>
+      <input id="subtitle" type="text" maxlength="65"
+        value="Finding beauty in ordinary things.">
+
+      <button id="download" disabled>DOWNLOAD POSTER PNG ↓</button>
+      <p class="note">
+        Your photo stays on your device. Colors are extracted
+        locally in your browser. No image is uploaded.
+      </p>
+    </section>
+
+    <section class="preview-wrap">
+      <p class="preview-title">02 / POSTER PREVIEW</p>
+      <canvas id="poster" width="1080" height="1350"></canvas>
+      <div class="palette" id="palette"></div>
+    </section>
+  </div>
+</main>
+
+<footer>IROPOST — AN EXPERIMENT IN IMAGE & COLOR</footer>
+
+<script>
+const fileInput = document.getElementById("photo");
+const titleInput = document.getElementById("title");
+const subtitleInput = document.getElementById("subtitle");
+const canvas = document.getElementById("poster");
+const ctx = canvas.getContext("2d");
+const downloadBtn = document.getElementById("download");
+const paletteBox = document.getElementById("palette");
+
+let photo = null;
+let colors = ["#762D35","#D6BFA5","#8C7764","#C9A77C","#33302D"];
+
+function hex(r,g,b){
+  return "#" + [r,g,b].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+
+function getColors(img){
+  const sample = document.createElement("canvas");
+  sample.width = 80;
+  sample.height = 80;
+  const sctx = sample.getContext("2d");
+  sctx.drawImage(img,0,0,80,80);
+  const data = sctx.getImageData(0,0,80,80).data;
+  const counts = {};
+
+  for(let i=0;i<data.length;i+=16){
+    const r=Math.round(data[i]/32)*32;
+    const g=Math.round(data[i+1]/32)*32;
+    const b=Math.round(data[i+2]/32)*32;
+    const key=hex(Math.min(r,255),Math.min(g,255),Math.min(b,255));
+    counts[key]=(counts[key]||0)+1;
+  }
+
+  return Object.entries(counts)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,5)
+    .map(item=>item[0]);
+}
+
+function drawCover(img,x,y,w,h){
+  const scale=Math.max(w/img.width,h/img.height);
+  const sw=w/scale;
+  const sh=h/scale;
+  const sx=(img.width-sw)/2;
+  const sy=(img.height-sh)/2;
+  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+}
+
+function fitTitle(text,maxWidth){
+  let size=112;
+  do{
+    ctx.font=`bold ${size}px Georgia`;
+    size-=2;
+  }while(ctx.measureText(text).width>maxWidth && size>40);
+  return size;
+}
+
+function render(){
+  ctx.clearRect(0,0,1080,1350);
+  ctx.fillStyle="#F1E8D9";
+  ctx.fillRect(0,0,1080,1350);
+
+  // Subtle paper texture
+  for(let i=0;i<1800;i++){
+    const x=(i*137)%1080;
+    const y=(i*251)%1350;
+    ctx.fillStyle="rgba(100,75,50,0.045)";
+    ctx.fillRect(x,y,2,2);
+  }
+
+  ctx.fillStyle="#762D35";
+  ctx.font="bold 25px Arial";
+  ctx.fillText("IROPOST",75,75);
+
+  ctx.fillStyle="#6D6258";
+  ctx.font="18px Arial";
+  ctx.textAlign="right";
+  ctx.fillText("IMAGE STUDY  /  001",1005,75);
+  ctx.textAlign="left";
+
+  ctx.strokeStyle="#BDAE9D";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(75,105);
+  ctx.lineTo(1005,105);
+  ctx.stroke();
+
+  const title=(titleInput.value.trim()||"UNTITLED").toUpperCase();
+  ctx.fillStyle="#762D35";
+  ctx.font=`bold ${fitTitle(title,900)}px Georgia`;
+  ctx.fillText(title,75,235);
+
+  ctx.fillStyle="#66594E";
+  ctx.font="27px Arial";
+  ctx.fillText(subtitleInput.value.trim().slice(0,65),80,290);
+
+  if(photo){
+    drawCover(photo,80,345,920,650);
+  }else{
+    ctx.fillStyle="#D8C9B7";
+    ctx.fillRect(80,345,920,650);
+    ctx.fillStyle="#78685A";
+    ctx.font="30px Georgia";
+    ctx.textAlign="center";
+    ctx.fillText("YOUR IMAGE WILL APPEAR HERE",540,675);
+    ctx.textAlign="left";
+  }
+
+  // Editorial side label
+  ctx.save();
+  ctx.translate(1030,780);
+  ctx.rotate(Math.PI/2);
+  ctx.fillStyle="#762D35";
+  ctx.font="bold 22px Arial";
+  ctx.fillText("色彩の記録  /  COLOR ARCHIVE",0,0);
+  ctx.restore();
+
+  ctx.fillStyle="#762D35";
+  ctx.font="bold 21px Arial";
+  ctx.fillText("THE COLORS OF THIS MOMENT",80,1050);
+
+  const gap=12;
+  const sw= (920-gap*4)/5;
+  colors.forEach((c,i)=>{
+    const x=80+i*(sw+gap);
+    ctx.fillStyle=c;
+    ctx.fillRect(x,1080,sw,85);
+    ctx.fillStyle="#332923";
+    ctx.font="17px Arial";
+    ctx.fillText(c,x,1195);
+  });
+
+  ctx.strokeStyle="#BDAE9D";
+  ctx.beginPath();
+  ctx.moveTo(80,1230);
+  ctx.lineTo(1000,1230);
+  ctx.stroke();
+
+  ctx.fillStyle="#66594E";
+  ctx.font="17px Arial";
+  ctx.fillText("A VISUAL JOURNAL OF EVERYDAY LIFE",80,1275);
+  ctx.textAlign="right";
+  ctx.fillText("IROPOST © 2026",1000,1275);
+  ctx.textAlign="left";
+}
+
+function showPalette(){
+  paletteBox.innerHTML="";
+  colors.forEach(c=>{
+    const item=document.createElement("div");
+    item.className="swatch";
+    const color=document.createElement("div");
+    color.className="color";
+    color.style.background=c;
+    const code=document.createElement("span");
+    code.className="hex";
+    code.textContent=c;
+    item.append(color,code);
+    paletteBox.appendChild(item);
+  });
+}
+
+fileInput.addEventListener("change",()=>{
+  const file=fileInput.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){
+    alert("Please choose an image file.");
+    return;
+  }
+
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+    photo=img;
+    colors=getColors(img);
+    showPalette();
+    render();
+    downloadBtn.disabled=false;
+    URL.revokeObjectURL(url);
+  };
+  img.onerror=()=>{
+    alert("Could not open this image. Please try another one.");
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+});
+
+titleInput.addEventListener("input",render);
+subtitleInput.addEventListener("input",render);
+
+downloadBtn.addEventListener("click",()=>{
+  if(!photo)return;
+  const link=document.createElement("a");
+  link.download="iropost-poster.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+});
+
+showPalette();
+render();
+</script>
+</body>
+</html>
